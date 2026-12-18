@@ -10,8 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      try {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("js-motion");
+        }
+      } catch (err) {}
+    })();
+  </script>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-blob ambient-blob-a"></div>
+    <div class="ambient-blob ambient-blob-b"></div>
+    <div class="ambient-blob ambient-blob-c"></div>
+    <div class="ambient-sheen"></div>
+    <div class="ambient-grid"></div>
+    <div class="ambient-vignette"></div>
+  </div>
   <a class="skip-link" href="#home">Skip to content</a>
 
   <header class="site-header" id="top">
@@ -33,7 +50,8 @@
         <li><a href="#education">Education</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#tools">Tools</a></li>
-        <li><a href="#hobbies">Hobbies</a></li>
+        <li><a href="#hobbies">Off-grid Krish</a></li>
+        <li><a href="#nullyn">Nullyn</a></li>
         <li><a href="#get-in-touch">Get in Touch</a></li>
       </ul>
     </nav>
@@ -369,16 +387,56 @@
 
     <section class="section" id="hobbies">
       <div class="container">
-        <p class="section-label">Hobbies</p>
-        <h2>Off the cluster</h2>
-        <p class="lead">DJing, music production, mixing and mastering, and social media.</p>
-        <article class="project-card">
-          <p class="project-kicker">Founder</p>
-          <h3><a href="https://nullyn.ai/" target="_blank" rel="noopener noreferrer">Nullyn AI</a></h3>
-          <p>
-            Nullyn AI listens to the microphone and to what your mixer actually sends to the speakers, then cancels feedback — so the mix can stay loud without a fistful of notches. It is aimed at wedding and event DJs, houses of worship, conference and corporate AV, FOH engineers, and venues.
-          </p>
-        </article>
+        <p class="section-label">DJ</p>
+        <h2>Off-grid Krish</h2>
+        <p class="lead offgrid-line">I love spinning decks — mixing, mastering, and commanding the floor.</p>
+        <figure class="reel">
+          <video
+            class="reel-video"
+            id="off-grid-video"
+            muted
+            loop
+            playsinline
+            autoplay
+            poster="assets/off-grid-krish-poster.jpg"
+            preload="metadata"
+            width="1600"
+            height="900"
+            aria-label="Krish DJing in front of a screen that reads KRISH"
+          >
+            <source src="assets/off-grid-krish-mobile.mp4" type="video/mp4" media="(max-width: 860px)">
+            <source src="assets/off-grid-krish.mp4" type="video/mp4">
+          </video>
+          <div class="reel-controls">
+            <button type="button" class="reel-btn reel-btn-play" id="off-grid-toggle" aria-controls="off-grid-video" aria-label="Pause video">
+              <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <rect x="3.1" y="2" width="3.1" height="12" rx="0.7"></rect>
+                <rect x="9.8" y="2" width="3.1" height="12" rx="0.7"></rect>
+              </svg>
+              <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M4.5 2.6c-.7-.42-1.6.08-1.6.9v9c0 .82.9 1.32 1.6.9l7.4-4.5c.66-.4.66-1.4 0-1.8L4.5 2.6z"></path>
+              </svg>
+            </button>
+            <button type="button" class="reel-btn reel-btn-sound" id="off-grid-mute" aria-controls="off-grid-video" aria-pressed="false" aria-label="Unmute video">
+              <svg class="icon-mute" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M1.8 6h2.15L7.4 3.15v9.7L3.95 10H1.8V6z"></path>
+                <path d="M10.1 6.15l3.5 3.7M13.6 6.15l-3.5 3.7" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"></path>
+              </svg>
+              <svg class="icon-unmute" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M1.6 6h2.05L6.9 3.15v9.7L3.65 10H1.6V6z"></path>
+                <path d="M9.15 5.55a2.9 2.9 0 0 1 0 4.9M10.85 3.95a5.1 5.1 0 0 1 0 8.1" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path>
+              </svg>
+            </button>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="nullyn">
+      <div class="container">
+        <p class="section-label">Building</p>
+        <h2><a href="https://nullyn.ai/" target="_blank" rel="noopener noreferrer">Nullyn AI</a></h2>
+        <p class="lead">Nullyn AI listens to the microphone and to what your mixer actually sends to the speakers, then cancels feedback — so the mix can stay loud without a fistful of notches. It is aimed at wedding and event DJs, houses of worship, conference and corporate AV, FOH engineers, and venues.</p>
       </div>
     </section>
 

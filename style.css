@@ -1,4 +1,4 @@
-/* Krish Moodbidri portfolio — original black + red design */
+/* Krish Moodbidri portfolio — black, grey, and a red accent */
 
 :root {
   --bg: #0a0a0a;
@@ -29,19 +29,120 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 0.75rem);
+  background: #070707;
 }
 
 body {
   margin: 0;
   font-family: "Outfit", system-ui, -apple-system, Segoe UI, sans-serif;
-  background:
-    radial-gradient(1200px 500px at 80% -10%, rgba(225, 29, 46, 0.16), transparent 55%),
-    radial-gradient(900px 420px at -10% 20%, rgba(225, 29, 46, 0.06), transparent 50%),
-    var(--bg);
+  background: #070707;
   color: var(--text);
   line-height: 1.65;
   font-size: 1.0625rem;
   min-height: 100vh;
+}
+
+/* Fixed black/grey field. Transforms only, so the drift stays on the compositor. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #070707;
+}
+
+.ambient-blob,
+.ambient-sheen,
+.ambient-grid {
+  position: absolute;
+  will-change: transform;
+}
+
+.ambient-blob {
+  border-radius: 50%;
+}
+
+.ambient-blob-a {
+  width: 54rem;
+  height: 54rem;
+  right: -12rem;
+  top: -18rem;
+  background: radial-gradient(circle, rgba(108, 108, 108, 0.38) 0%, rgba(108, 108, 108, 0) 68%);
+  animation: driftA 46s ease-in-out infinite alternate;
+}
+
+.ambient-blob-b {
+  width: 42rem;
+  height: 42rem;
+  left: -14rem;
+  top: 38vh;
+  background: radial-gradient(circle, rgba(64, 64, 64, 0.55) 0%, rgba(64, 64, 64, 0) 70%);
+  animation: driftB 54s ease-in-out infinite alternate;
+}
+
+.ambient-blob-c {
+  width: 34rem;
+  height: 34rem;
+  left: 28%;
+  bottom: -12rem;
+  background: radial-gradient(circle, rgba(225, 29, 46, 0.09) 0%, rgba(225, 29, 46, 0) 68%);
+  animation: driftC 60s ease-in-out infinite alternate;
+}
+
+.ambient-sheen {
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 42%, rgba(186, 186, 186, 0.045) 50%, transparent 58%);
+  animation: sheen 36s ease-in-out infinite;
+}
+
+.ambient-grid {
+  inset: -5rem;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 4.75rem 4.75rem;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 12%, transparent 74%);
+  mask-image: radial-gradient(ellipse at 50% 38%, #000 12%, transparent 74%);
+  animation: gridDrift 56s linear infinite;
+}
+
+.ambient-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 30%, transparent 35%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes driftA {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-2.75rem, 2.5rem, 0); }
+}
+
+@keyframes driftB {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(3rem, -2.25rem, 0); }
+}
+
+@keyframes driftC {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-2rem, -2.5rem, 0); }
+}
+
+@keyframes sheen {
+  0%, 100% { transform: translate3d(-6%, 0, 0); }
+  50% { transform: translate3d(6%, 0, 0); }
+}
+
+@keyframes gridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-4.75rem, -4.75rem, 0); }
 }
 
 img,
@@ -91,15 +192,18 @@ button:focus-visible {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: var(--header-h);
-  background: var(--bg);
+  height: auto;
+  min-height: var(--header-h);
+  background: rgba(8, 8, 8, 0.78);
   border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .nav {
   width: min(var(--max), calc(100% - 2.5rem));
   margin-inline: auto;
-  height: 100%;
+  min-height: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -192,7 +296,7 @@ button:focus-visible {
   text-decoration: none;
   font-size: 0.82rem;
   font-weight: 500;
-  padding: 0.35rem 0.55rem;
+  padding: 0.35rem 0.42rem;
   border-radius: 999px;
 }
 
@@ -588,7 +692,7 @@ button:focus-visible {
 }
 
 .section-alt {
-  background: #111111;
+  background: rgba(14, 14, 14, 0.78);
   border-block: 1px solid var(--line);
 }
 
@@ -645,7 +749,6 @@ button:focus-visible {
 
 .contact-card,
 .edu-card,
-.project-card,
 .job {
   background: var(--bg-card);
   border: 1px solid var(--line);
@@ -654,7 +757,6 @@ button:focus-visible {
 }
 
 .contact-kicker,
-.project-kicker,
 .edu-year {
   display: block;
   font-size: 0.75rem;
@@ -759,25 +861,113 @@ button:focus-visible {
   background: var(--bg-card);
 }
 
-/* Project */
-.project-card {
-  max-width: 46rem;
+/* Off-grid Krish */
+#hobbies .offgrid-line {
+  margin: 0 0 1.35rem;
+  max-width: 40rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: #f4f4f4;
+}
+
+.reel {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #050505;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
   box-shadow: var(--shadow);
+  min-width: 0;
 }
 
-.project-card h3 {
-  margin: 0 0 0.7rem;
-  font-size: 1.4rem;
+.reel-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  background: #050505;
 }
 
-.project-card p:last-child {
-  margin-bottom: 0;
+.reel-controls {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: flex;
+  gap: 0.4rem;
+}
+
+.reel-btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(8, 8, 8, 0.62);
+  color: #ffffff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.reel-btn:hover {
+  background: rgba(18, 18, 18, 0.82);
+  border-color: rgba(255, 255, 255, 0.38);
+}
+
+.reel-btn svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
+}
+
+.reel-btn-play .icon-play,
+.reel-btn-sound .icon-unmute {
+  display: none;
+}
+
+.reel.is-paused .reel-btn-play .icon-pause {
+  display: none;
+}
+
+.reel.is-paused .reel-btn-play .icon-play {
+  display: block;
+}
+
+.reel.is-paused .reel-btn-play {
+  background: rgba(225, 29, 46, 0.92);
+  border-color: transparent;
+}
+
+.reel.is-unmuted .reel-btn-sound .icon-mute {
+  display: none;
+}
+
+.reel.is-unmuted .reel-btn-sound .icon-unmute {
+  display: block;
+}
+
+.reel.is-unmuted .reel-btn-sound {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 /* Footer */
 .site-footer {
   padding: 2rem 0 2.5rem;
   border-top: 1px solid var(--line);
+  background: rgba(8, 8, 8, 0.62);
   color: var(--muted);
   font-size: 0.92rem;
 }
@@ -804,7 +994,7 @@ button:focus-visible {
     left: 0;
     right: 0;
     z-index: 150;
-    background: var(--bg);
+    background: #0c0c0c;
     border-bottom: 1px solid var(--line);
     padding: 0.75rem 1.25rem 1.15rem;
     flex-direction: column;
@@ -884,6 +1074,65 @@ button:focus-visible {
   }
 }
 
+html.js-motion :is(
+  .hero-photo,
+  .hero-copy,
+  .hero-graphic,
+  .section-label,
+  .section h2,
+  .lead,
+  .about-highlights,
+  .job,
+  .contact-card,
+  .edu-card,
+  .skill-group,
+  .chips-wide,
+  .reel,
+  .section-cta .hero-actions
+) {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-motion :is(
+  .hero-photo,
+  .hero-copy,
+  .hero-graphic,
+  .section-label,
+  .section h2,
+  .lead,
+  .about-highlights,
+  .job,
+  .contact-card,
+  .edu-card,
+  .skill-group,
+  .chips-wide,
+  .reel,
+  .section-cta .hero-actions
+).is-in,
+html.js-motion :is(
+  .hero-photo,
+  .hero-copy,
+  .hero-graphic,
+  .section-label,
+  .section h2,
+  .lead,
+  .about-highlights,
+  .job,
+  .contact-card,
+  .edu-card,
+  .skill-group,
+  .chips-wide,
+  .reel,
+  .section-cta .hero-actions
+):focus-within {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -893,6 +1142,9 @@ button:focus-visible {
     transition: none;
   }
 
+  .ambient-blob,
+  .ambient-sheen,
+  .ambient-grid,
   .status-pip,
   .node,
   .packet-a,
@@ -901,6 +1153,27 @@ button:focus-visible {
   .cursor,
   .typewriter-caret {
     animation: none !important;
+  }
+
+  html.js-motion :is(
+    .hero-photo,
+    .hero-copy,
+    .hero-graphic,
+    .section-label,
+    .section h2,
+    .lead,
+    .about-highlights,
+    .job,
+    .contact-card,
+    .edu-card,
+    .skill-group,
+    .chips-wide,
+    .reel,
+    .section-cta .hero-actions
+  ) {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .typewriter-caret {
