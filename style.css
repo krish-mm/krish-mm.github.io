@@ -862,30 +862,21 @@ button:focus-visible {
 }
 
 /* Off-grid Krish */
-.offgrid {
-  display: grid;
-  grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
-  gap: 1.5rem 3.25rem;
-  align-items: center;
-}
-
-.offgrid-copy h2 {
-  margin-bottom: 0.75rem;
-}
-
-.offgrid-copy .lead {
-  margin: 0;
-  max-width: 28rem;
-  font-size: clamp(1.2rem, 2.1vw, 1.5rem);
-  line-height: 1.4;
+#hobbies .offgrid-line {
+  margin: 0 0 1.35rem;
+  max-width: 40rem;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
   letter-spacing: -0.02em;
+  font-weight: 500;
   color: #f4f4f4;
 }
 
 .reel {
   position: relative;
   margin: 0;
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   background: #050505;
   cursor: pointer;
   border: 1px solid var(--line);
@@ -978,15 +969,6 @@ button:focus-visible {
   .nav-toggle {
     display: flex;
     z-index: 120;
-  }
-
-  .offgrid {
-    grid-template-columns: 1fr;
-    gap: 1.35rem;
-  }
-
-  .offgrid-copy {
-    order: -1;
   }
 
   .nav-menu {
