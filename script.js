@@ -190,7 +190,7 @@
 (function () {
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const nodes = Array.from(document.querySelectorAll(
-    ".hero-photo, .hero-copy, .hero-graphic, .section-label, .section h2, .lead, .about-highlights, .job, .contact-card, .edu-card, .skill-group, .chips-wide, .hobby-card, .section-cta .hero-actions"
+    ".hero-photo, .hero-copy, .hero-graphic, .section-label, .section h2, .lead, .about-highlights, .job, .contact-card, .edu-card, .skill-group, .chips-wide, .reel, .section-cta .hero-actions"
   ));
 
   if (!nodes.length || motion.matches || !("IntersectionObserver" in window)) {
