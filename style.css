@@ -902,6 +902,8 @@ button:focus-visible {
   top: 0.7rem;
   right: 0.7rem;
   z-index: 2;
+  display: flex;
+  gap: 0.4rem;
 }
 
 .reel-btn {
@@ -930,21 +932,35 @@ button:focus-visible {
   fill: currentColor;
 }
 
-.reel-btn .icon-play {
+.reel-btn-play .icon-play,
+.reel-btn-sound .icon-unmute {
   display: none;
 }
 
-.reel.is-paused .reel-btn .icon-pause {
+.reel.is-paused .reel-btn-play .icon-pause {
   display: none;
 }
 
-.reel.is-paused .reel-btn .icon-play {
+.reel.is-paused .reel-btn-play .icon-play {
   display: block;
 }
 
-.reel.is-paused .reel-btn {
+.reel.is-paused .reel-btn-play {
   background: rgba(225, 29, 46, 0.92);
   border-color: transparent;
+}
+
+.reel.is-unmuted .reel-btn-sound .icon-mute {
+  display: none;
+}
+
+.reel.is-unmuted .reel-btn-sound .icon-unmute {
+  display: block;
+}
+
+.reel.is-unmuted .reel-btn-sound {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 /* Footer */

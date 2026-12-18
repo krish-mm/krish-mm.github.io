@@ -99,11 +99,12 @@
   }
 })();
 
-/* Off-grid clip is video-only (no audio track), so the control is play/pause. */
+/* Clip has stereo audio. Stay muted for autoplay; the sound button unmutes. */
 (function () {
   const video = document.getElementById("off-grid-video");
   const button = document.getElementById("off-grid-toggle");
-  if (!video || !button) return;
+  const soundButton = document.getElementById("off-grid-mute");
+  if (!video || !button || !soundButton) return;
 
   const reel = video.closest(".reel");
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -111,11 +112,20 @@
 
   video.muted = true;
   video.defaultMuted = true;
+  video.volume = 1;
   video.playsInline = true;
 
   function setPaused(paused) {
     if (reel) reel.classList.toggle("is-paused", paused);
     button.setAttribute("aria-label", paused ? "Play video" : "Pause video");
+  }
+
+  function setMuted(muted) {
+    video.muted = muted;
+    if (!muted) video.volume = 1;
+    if (reel) reel.classList.toggle("is-unmuted", !muted);
+    soundButton.setAttribute("aria-pressed", muted ? "false" : "true");
+    soundButton.setAttribute("aria-label", muted ? "Unmute video" : "Mute video");
   }
 
   function holdForMotion() {
@@ -149,6 +159,11 @@
     toggle();
   });
 
+  soundButton.addEventListener("click", function (event) {
+    event.stopPropagation();
+    setMuted(!video.muted);
+  });
+
   if (reel) {
     reel.addEventListener("click", function (event) {
       if (event.target.closest("a, button")) return;
@@ -173,6 +188,14 @@
     setPaused(true);
   });
 
+  video.addEventListener("volumechange", function () {
+    const muted = video.muted || video.volume === 0;
+    if (reel) reel.classList.toggle("is-unmuted", !muted);
+    soundButton.setAttribute("aria-pressed", muted ? "false" : "true");
+    soundButton.setAttribute("aria-label", muted ? "Unmute video" : "Mute video");
+  });
+
+  setMuted(true);
   pauseForMotion();
 
   if (typeof motion.addEventListener === "function") {
